@@ -1,0 +1,83 @@
+function getComputerChoice() {
+    randomInt = Math.random();
+    if (randomInt <= 1/3) {
+        return "rock";
+    } else if (randomInt <= 2/3) {
+        return "paper";
+    } else {
+        return "scissors";
+    }
+}
+
+function getHumanChoice(round) {
+    answer = prompt("Round " + String(round) + " --- Pick your weapon!")
+    return answer.toLowerCase();
+}
+
+function playRound(humanChoice, computerChoice) {
+    //if human is rock 
+    if (humanChoice === "rock") {
+          if (computerChoice =="rock") {  
+            return "It's a draw!";
+        } else if (computerChoice == "paper") {
+            computerScore ++;
+            return "You lose! Paper beats Rock.";
+        } else {
+            humanScore ++;
+            return "You win! Rock beats Scissors.";
+        }
+    }
+    //if human is paper
+    if (humanChoice === "paper") {
+        if (computerChoice === "paper") {
+            return "It's a draw!";
+        } else if (computerChoice === "scissors") {
+            computerScore ++;
+            return "You lose! Scissors beat Paper.";
+        } else
+            humanScore ++;
+            return "You win! Paper beats Rock.";
+    }
+    //if human is scissors
+    if (humanChoice === "scissors") {
+        if (computerChoice === "scissors") {
+            return "It's a draw!";
+        } else if (computerChoice === "rock") {
+            computerScore ++;
+            return "You lose! Rock beats Scissors.";
+        } else {
+            humanScore ++;
+            return "You win! Scissors beats Paper.";
+        }
+    }
+}
+
+function playGame () {
+    //loop through 5 rounds
+    for (let i = 1; i <=5; i++) {
+        outcome = playRound(getHumanChoice(i), getComputerChoice());
+        console.log("Round " + String(i) + " results:");
+        console.log("\t" + outcome);
+    }
+
+    //report final score
+    console.log("The final score is :");
+    console.log("\tComputer :" + String(computerScore));
+    console.log("\tYou: " + String(humanScore));
+
+    //report winner
+    if (computerScore === humanScore) {
+        console.log("It's a draw! No winners here. No losers either.");
+    } else if (computerScore < humanScore) {
+        console.log("You won! Well done!");
+    } else {
+        console.log("You lost! Better luck next time.");
+    }
+}
+
+let humanScore = 0;
+let computerScore = 0;
+
+playGame();
+
+
