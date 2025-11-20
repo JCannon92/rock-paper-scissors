@@ -65,7 +65,38 @@ function playGame () {
             let score = document.createElement('p');
             score.textContent = "Score --- You: " + humanScore + " / Computer: " + computerScore;
             resultTable.appendChild(score); 
+
+            //final score reporting if game over (score is > 5)
+            if ((humanScore + computerScore) >= 5) {
+              
+                let finalScoreTitle = document.createElement('h1');
+                finalScoreTitle.textContent = "That's it folks! The final score is in..."
+                resultTable.appendChild(finalScoreTitle);
+
+                let finalScoreResult = document.createElement('h2');
+                finalScoreResult.textContent = "You: " + humanScore + " / Computer: " + computerScore
+                resultTable.appendChild(finalScoreResult);
+
+                let finalScoreMessage = document.createElement('h3');
+                if (computerScore === humanScore) {
+                    finalScoreMessage.textContent = "It's a draw! No winners here. No losers either.";
+                } else if (computerScore < humanScore) {
+                    finalScoreMessage.textContent = "You won! Well done!";
+                } else {
+                    finalScoreMessage.textContent = "You lost! Better luck next time.";
+                }
+                resultTable.appendChild(finalScoreMessage);
+
+                
+
+                
+                //disable the selection buttons
+                selectionButtons.forEach(button => button.disabled = true);
+
+                
+            }
             round ++;            
+            
         }
     ));
 
