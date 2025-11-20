@@ -57,10 +57,14 @@ function playGame () {
     selectionButtons.forEach(button => button.addEventListener(
         'click', 
         (event) => {
-            //create new result node with the text content as the result of the round
+            //create new result node with the text content as the result of the round and append to resultsTable div
             let result = document.createElement('p')
             result.textContent = 'Round: ' + round + ' - ' + playRound(event.target.id, getComputerChoice())
             resultTable.appendChild(result);
+
+            let score = document.createElement('p');
+            score.textContent = "Score --- You: " + humanScore + " / Computer: " + computerScore;
+            resultTable.appendChild(score); 
             round ++;            
         }
     ));
