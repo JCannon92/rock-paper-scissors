@@ -80,7 +80,7 @@ function playGame () {
                 resultTable.appendChild(finalScoreTitle);
 
                 let finalScoreResult = document.createElement('h2');
-                finalScoreResult.textContent = "You: " + humanScore + " / Computer: " + computerScore;
+                finalScoreResult.textContent = "You: " + humanScore + " vs. Computer: " + computerScore;
                 resultTable.appendChild(finalScoreResult);
 
                 let finalScoreMessage = document.createElement('h3');
