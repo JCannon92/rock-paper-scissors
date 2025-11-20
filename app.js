@@ -9,11 +9,6 @@ function getComputerChoice() {
     }
 }
 
-function getHumanChoice(round) {
-    answer = prompt("Round " + String(round) + " --- Pick your weapon!")
-    return answer.toLowerCase();
-}
-
 function playRound(humanChoice, computerChoice) {
     //if human is rock 
     if (humanChoice === "rock") {
