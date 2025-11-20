@@ -54,19 +54,26 @@ function playRound(humanChoice, computerChoice) {
 
 function playGame () {
 
-    //report final score
-    console.log("The final score is :");
-    console.log("\tComputer :" + String(computerScore));
-    console.log("\tYou: " + String(humanScore));
+    //selection buttons
+    let selectionButtons = document.querySelectorAll('button');
 
-    //report winner
-    if (computerScore === humanScore) {
-        console.log("It's a draw! No winners here. No losers either.");
-    } else if (computerScore < humanScore) {
-        console.log("You won! Well done!");
-    } else {
-        console.log("You lost! Better luck next time.");
-    }
+    //add event listener to each button that plays a round
+    selectionButtons.forEach(button => button.addEventListener('click', (event) => playRound(event.target.id, getComputerChoice())));
+
+
+    // //report final score
+    // console.log("The final score is :");
+    // console.log("\tComputer :" + String(computerScore));
+    // console.log("\tYou: " + String(humanScore));
+
+    // //report winner
+    // if (computerScore === humanScore) {
+    //     console.log("It's a draw! No winners here. No losers either.");
+    // } else if (computerScore < humanScore) {
+    //     console.log("You won! Well done!");
+    // } else {
+    //     console.log("You lost! Better luck next time.");
+    // }
 }
 
 let humanScore = 0;
