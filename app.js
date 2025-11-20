@@ -68,7 +68,11 @@ function playGame () {
 
             //final score reporting if game over (score is > 5)
             if ((humanScore + computerScore) >= 5) {
+
+                //disable the selection buttons
+                selectionButtons.forEach(button => button.disabled = true);
               
+                //report final score and outcome
                 let finalScoreTitle = document.createElement('h1');
                 finalScoreTitle.textContent = "That's it folks! The final score is in..."
                 resultTable.appendChild(finalScoreTitle);
@@ -86,13 +90,23 @@ function playGame () {
                     finalScoreMessage.textContent = "You lost! Better luck next time.";
                 }
                 resultTable.appendChild(finalScoreMessage);
-
                 
+                //add restart button
+                let restartButton = document.createElement('button');
+                restartButton.textContent = 'Restart Game';
+                resultTable.appendChild(restartButton);
 
-                
-                //disable the selection buttons
-                selectionButtons.forEach(button => button.disabled = true);
-
+                //add event listener that resets the game
+                restartButton.addEventListener('click', (event) => {
+                    //reset all scores
+                    humanScore = 0;
+                    computerScore = 0;
+                    round = 0;
+                    //enable selection buttons
+                    selectionButtons.forEach(button => button.disabled = false);
+                    //clear results
+                    event.target.parentNode.textContent = "";
+                });
                 
             }
             round ++;            
