@@ -53,12 +53,6 @@ function playRound(humanChoice, computerChoice) {
 }
 
 function playGame () {
-    //loop through 5 rounds
-    for (let i = 1; i <=5; i++) {
-        outcome = playRound(getHumanChoice(i), getComputerChoice());
-        console.log("Round " + String(i) + " results:");
-        console.log("\t" + outcome);
-    }
 
     //report final score
     console.log("The final score is :");
