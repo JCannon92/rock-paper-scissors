@@ -56,10 +56,21 @@ function playGame () {
 
     //selection buttons
     let selectionButtons = document.querySelectorAll('button');
+    let resultTable = document.querySelector('div.results');
 
     //add event listener to each button that plays a round
-    selectionButtons.forEach(button => button.addEventListener('click', (event) => playRound(event.target.id, getComputerChoice())));
+    selectionButtons.forEach(button => button.addEventListener(
+        'click', 
+        (event) => {
+            //create new result node with the text content as the result of the round
+            let result = document.createElement('p')
+            result.textContent = 'Round: ' + round + ' - ' + playRound(event.target.id, getComputerChoice())
+            resultTable.appendChild(result);
+            round ++;            
+        }
+    ));
 
+    
 
     // //report final score
     // console.log("The final score is :");
@@ -78,6 +89,7 @@ function playGame () {
 
 let humanScore = 0;
 let computerScore = 0;
+let round = 0
 
 playGame();
 
