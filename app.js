@@ -58,11 +58,13 @@ function playGame () {
         'click', 
         (event) => {
             //create new result node with the text content as the result of the round and append to resultsTable div
-            let result = document.createElement('p')
-            result.textContent = 'Round: ' + round + ' - ' + playRound(event.target.id, getComputerChoice())
+            let result = document.createElement('p');
+            result.classList.add('result');
+            result.textContent = 'Round: ' + round + ' - ' + playRound(event.target.id, getComputerChoice());
             resultTable.appendChild(result);
 
             let score = document.createElement('p');
+            score.classList.add('score');
             score.textContent = "Score --- You: " + humanScore + " / Computer: " + computerScore;
             resultTable.appendChild(score); 
 
@@ -78,7 +80,7 @@ function playGame () {
                 resultTable.appendChild(finalScoreTitle);
 
                 let finalScoreResult = document.createElement('h2');
-                finalScoreResult.textContent = "You: " + humanScore + " / Computer: " + computerScore
+                finalScoreResult.textContent = "You: " + humanScore + " / Computer: " + computerScore;
                 resultTable.appendChild(finalScoreResult);
 
                 let finalScoreMessage = document.createElement('h3');

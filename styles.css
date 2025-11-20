@@ -1,0 +1,11 @@
+body {
+    text-align: center;
+}
+
+p.result {
+    font-weight: bold;
+}
+
+p.score {
+    font-style: italic;
+}
